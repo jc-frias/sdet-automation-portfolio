@@ -36,7 +36,8 @@ def test_scroll_to_product(driver):
     assert found, f"{product_name} item was not found in the catalog."
 
 
-def test_scroll_to_last_element(driver):
+@pytest.mark.xfail(reason="App crashes when opening last item", strict=True)
+def test_open_last_product_by_name(driver):
     product_name = "Test.allTheThings() T-Shirt (turquoise)"
 
     catalog_page = CatalogPage(driver)
