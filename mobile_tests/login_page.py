@@ -3,8 +3,8 @@ from appium.webdriver.common.appiumby import AppiumBy
 from base_page import BasePage
 from appium.webdriver.webdriver import WebDriver
 
-SIDE_MENU_RESOURCE_ID = "com.saucelabs.mydemoapp.android:id/menuIV"
-SIDE_MENU_LOCATOR = (AppiumBy.ID, SIDE_MENU_RESOURCE_ID)
+SIDE_MENU_RESOURCE_ID = "View menu"
+SIDE_MENU_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, SIDE_MENU_RESOURCE_ID)
 LOG_IN_MENU_ID = 'Login Menu Item'
 LOGIN_MENU_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, LOG_IN_MENU_ID)
 
@@ -18,15 +18,21 @@ LOGIN_LOCATOR = (AppiumBy.ID, LOGIN_RESOURCE_ID)
 LOGIN_WORD_TEXT = "com.saucelabs.mydemoapp.android:id/loginTV"
 LOGIN_WORD_LOCATOR = (AppiumBy.ID, LOGIN_WORD_TEXT)
 
+LOGOUT_MENU_ID = "Logout Menu Item"
+LOGOUT_MENU_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, LOGOUT_MENU_ID)
+
 
 class LoginPage(BasePage):
     def __init__(self, driver: WebDriver):
         super().__init__(driver)
 
 
+    def open_side_menu(self):
+        self.click_element(SIDE_MENU_LOCATOR)
+
+
     def go_to_login_page(self):
-        side_menu = self.get_element(SIDE_MENU_LOCATOR)
-        side_menu.click()
+        self.open_side_menu()
         log_in_menu = self.get_element(LOGIN_MENU_LOCATOR)
         log_in_menu.click()
 
@@ -44,8 +50,14 @@ class LoginPage(BasePage):
     def click_login(self):
         login = self.get_element(LOGIN_LOCATOR)
         login.click()
+        self.wait_until_gone(LOGIN_LOCATOR)
 
 
     def is_login_page_displayed(self):
         element_exist = self.is_displayed(LOGIN_WORD_LOCATOR)
+        return element_exist
+
+
+    def is_logout_displayed(self):
+        element_exist = self.is_displayed(LOGOUT_MENU_LOCATOR)
         return element_exist

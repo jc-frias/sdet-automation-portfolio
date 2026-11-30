@@ -50,6 +50,10 @@ class BasePage:
         return element
 
 
+    def wait_until_gone(self, locator: tuple):
+        self.wait.until(EC.invisibility_of_element_located(locator))
+
+
     def scroll(self, locator, max_scrolls):
         container = self.get_element(locator)
         can_scroll_more = True
