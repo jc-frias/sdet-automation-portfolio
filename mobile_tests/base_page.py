@@ -28,6 +28,14 @@ class BasePage:
         return len(self.driver.find_elements(*locator)) > 0
 
 
+    def is_displayed(self, locator: tuple) -> bool:
+        try:
+            element = self.wait.until(EC.visibility_of_element_located(locator))
+            return True
+        except TimeoutException:
+            return False
+
+
     def go_back(self):
         self.driver.back()
 
