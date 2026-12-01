@@ -30,7 +30,7 @@ class BasePage:
 
     def is_displayed(self, locator: tuple) -> bool:
         try:
-            element = self.wait.until(EC.visibility_of_element_located(locator))
+            self.wait.until(EC.visibility_of_element_located(locator))
             return True
         except TimeoutException:
             return False

@@ -21,6 +21,9 @@ LOGIN_WORD_LOCATOR = (AppiumBy.ID, LOGIN_WORD_TEXT)
 LOGOUT_MENU_ID = "Logout Menu Item"
 LOGOUT_MENU_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, LOGOUT_MENU_ID)
 
+PASSWORD_ERROR_RESOURCE_ID = "com.saucelabs.mydemoapp.android:id/passwordErrorTV"
+PASSWORD_ERROR_LOCATOR = (AppiumBy.ID, PASSWORD_ERROR_RESOURCE_ID)
+
 
 class LoginPage(BasePage):
     def __init__(self, driver: WebDriver):
@@ -67,3 +70,8 @@ class LoginPage(BasePage):
     def is_logout_displayed(self):
         element_exist = self.is_displayed(LOGOUT_MENU_LOCATOR)
         return element_exist
+
+
+    def get_error_message(self):
+        error_message = self.get_text(PASSWORD_ERROR_LOCATOR)
+        return error_message
