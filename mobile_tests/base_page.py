@@ -51,7 +51,10 @@ class BasePage:
 
 
     def wait_until_gone(self, locator: tuple):
-        self.wait.until(EC.invisibility_of_element_located(locator))
+        try:
+            self.wait.until(EC.invisibility_of_element_located(locator))
+        except TimeoutException:
+            raise Exception(f" Framework Error: 10 seconds passed and element stayed on screen. {locator}") from None
 
 
     def scroll(self, locator, max_scrolls):

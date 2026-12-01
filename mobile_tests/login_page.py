@@ -47,9 +47,15 @@ class LoginPage(BasePage):
         password_textbox.send_keys(password)
 
 
-    def click_login(self):
+    def tap_login(self):
         login = self.get_element(LOGIN_LOCATOR)
         login.click()
+
+
+    def login(self, username, password):
+        self.enter_username(username)
+        self.enter_password(password)
+        self.tap_login()
         self.wait_until_gone(LOGIN_LOCATOR)
 
 
