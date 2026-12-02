@@ -20,13 +20,16 @@ def test_login_approved_credentials(driver, email):
     assert log_in_page.is_logout_displayed(), "Log out is not displayed in the menu"
 
 
-
-def test_login_locked_user(driver):
-    locked_error_message = "Sorry this user has been locked out."
+@pytest.mark.parametrize("username, password, field, expected_message",[
+    ("alice@example.com", "10203040", "password", "Sorry this user has been locked out."),
+    ("", "10203040", "username", "Username is required"),
+    ("bod@example.com", "", "password", "Enter Password"),
+    ("","", "username", "Username is required")])
+def test_login_locked_user(driver,username, password, field, expected_message):
     log_in_page = LoginPage(driver)
     log_in_page.go_to_login_page()
-    log_in_page.enter_username("alice@example.com")
-    log_in_page.enter_password("10203040")
+    log_in_page.enter_username(username)
+    log_in_page.enter_password(password)
     log_in_page.tap_login()
-    actual_error_message = log_in_page.get_error_message()
-    assert actual_error_message == locked_error_message, f"Unexpected error message, got: '{actual_error_message}', Expected: '{locked_error_message}'"
+    actual_error_message = log_in_page.get_error_message(field)
+    assert actual_error_message == expected_message, f"Unexpected error message, got: '{actual_error_message}', Expected: '{expected_message}'"
