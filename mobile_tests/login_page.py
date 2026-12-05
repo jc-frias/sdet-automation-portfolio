@@ -75,3 +75,8 @@ class LoginPage(BasePage):
     def get_error_message(self, field):
         error_message = self.get_text((AppiumBy.ID, LOGIN_ERRORS[field]))
         return error_message
+
+
+    def has_left_login_page(self):
+        left_login = self.is_gone(LOGIN_LOCATOR)
+        return left_login

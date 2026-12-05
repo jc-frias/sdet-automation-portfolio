@@ -33,3 +33,13 @@ def test_login_locked_user(driver,username, password, field, expected_message):
     log_in_page.tap_login()
     actual_error_message = log_in_page.get_error_message(field)
     assert actual_error_message == expected_message, f"Unexpected error message, got: '{actual_error_message}', Expected: '{expected_message}'"
+
+
+@pytest.mark.xfail(reason="App allows login with invalid credentials", strict=True)
+def test_login_with_invalid_credentials(driver):
+    log_in_page = LoginPage(driver)
+    log_in_page.go_to_login_page()
+    log_in_page.enter_username("carlosfrias@gmail.com")
+    log_in_page.enter_password("123456")
+    log_in_page.tap_login()
+    assert not log_in_page.has_left_login_page(), "App allows to login with invalid credentials"

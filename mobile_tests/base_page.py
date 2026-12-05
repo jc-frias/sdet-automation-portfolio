@@ -35,6 +35,13 @@ class BasePage:
         except TimeoutException:
             return False
 
+    def is_gone(self, locator: tuple) -> bool:
+        try:
+            self.wait.until(EC.invisibility_of_element_located(locator))
+            return True
+        except TimeoutException:
+            return False
+
 
     def go_back(self):
         self.driver.back()
