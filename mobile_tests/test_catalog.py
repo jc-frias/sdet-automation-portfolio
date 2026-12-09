@@ -46,3 +46,11 @@ def test_open_last_product_by_name(driver):
     product_details_page = ProductDetailsPage(driver)
     details_name = product_details_page.get_product_name()
     assert product_name == details_name, f"Product name does not match, got: {details_name}; Expected: {product_name}"
+
+@pytest.mark.parametrize("product", range(4))
+@pytest.mark.parametrize("stars", range(1,6))
+def test_submit_a_review(driver, product, stars):
+    catalog_page = CatalogPage(driver)
+    catalog_page.submit_review(product, stars)
+    assert catalog_page.review_pop_appears(), "Pop up did not open when submitted a review"
+    assert catalog_page.review_pop_up_closes(), "Pop up did not close after tapping continue"
