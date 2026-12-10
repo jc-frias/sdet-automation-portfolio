@@ -1,34 +1,97 @@
-# Appium Calculator Tests
+# SDET Automation Portfolio
 
-Learning project documenting my transition from manual QA to SDET. It automates tests for the Android Calculator app using **Python**, **Appium** and **pytest**. The tests open the app on an emulator, add numbers and validate the result. When a test fails, a screenshot is saved and embedded in the HTML report.
+![API Tests](https://github.com/jc-frias/sdet-automation-portfolio/actions/workflows/api-tests.yml/badge.svg)
+
+Test automation framework built in **Python** covering **Android mobile UI** (Appium) and **REST APIs** (requests), with continuous integration on GitHub Actions.
+
+It reflects my move from manual QA to SDET after 5+ years in quality engineering, most recently testing Android and iOS apps and point-of-sale hardware integrations on a payments platform.
+
+## Highlights
+
+- **Page Object Model** with a shared `BasePage` of reusable, wait-based actions
+- **Explicit waits** instead of sleeps, used to fix flaky tests and stale element issues
+- **Data-driven tests** with `pytest.mark.parametrize`
+- **API tests with fixtures** that create their own test data and clean it up afterwards
+- **Known bugs documented as `xfail` (strict)**, so the suite alerts when a bug gets fixed
+- **Screenshots on failure** embedded in the HTML report
+- **CI pipeline** running the API suite on every push
 
 ## Tech stack
 
-- Python 3.13
-- Appium 3.6.0 with the UiAutomator2 driver
-- pytest 9.1.1 + pytest-html 4.2.0
-- Android emulator (x86_64 system image, Android 16)
+| Area | Tools |
+|---|---|
+| Language | Python 3.13 |
+| Mobile UI | Appium 3.6 (UiAutomator2), Android emulator (Android 16) |
+| API | requests |
+| Test runner | pytest, pytest-html |
+| CI | GitHub Actions |
 
 ## Project structure
 
-Everything lives in the `calculator_tests/` folder:
+```
+api_tests/            REST API tests (JSONPlaceholder, Restful-Booker)
+mobile_tests/         Android UI tests for the Sauce Labs My Demo App
+calculator_tests/     First Appium exercise (Android Calculator)
+.github/workflows/    CI pipeline
+```
 
-- `base_page.py`: base class with reusable actions (click, read text, wait)
-- `calculator_page.py`: Page Object for the Calculator app
-- `test_calculator.py`: parametrized tests
-- `conftest.py`: driver fixture and failure screenshot hook
+## Test coverage
 
-## Setup
+### Mobile UI (Sauce Labs My Demo App)
 
-1. Install Appium and the UiAutomator2 driver.
-2. Start an Android emulator with the Calculator app installed.
-3. Create a virtual environment and install dependencies from the repo root:
+| Area | What is covered |
+|---|---|
+| Catalog | Open products and verify details, scroll to the end of the list, find a product by name |
+| Login | Valid users, locked user, required-field validation, invalid credentials |
+| Cart | Empty cart message |
+| Reviews | Star rating pop-up for each product and rating (1 to 5) |
 
-   pip install -r requirements.txt
+### API
 
-## Run the tests
+| API | What is covered |
+|---|---|
+| JSONPlaceholder | GET and POST, status codes, boundary values, negative cases |
+| Restful-Booker | Token authentication, full CRUD (create, read, update, delete), chained tests, unauthorized update, automatic cleanup |
 
-1. Start the Appium server: `appium`
-2. From the `calculator_tests` folder:
+## Bugs found
 
-   pytest --html=reporte.html
+While automating, the suite surfaced real defects in the demo apps. They are kept in the suite as `xfail` so they stay visible:
+
+| Bug | Severity |
+|---|---|
+| Login accepts invalid credentials (any non-empty user and password) | High, security |
+| App crashes when opening several catalog products (e.g. 2nd item and items below the first screen) | High |
+| Booking API silently changes an invalid date (Nov 31) to Dec 1 instead of rejecting it | Medium |
+| Booking API returns 200 / 201 / 403 / 405 where REST conventions expect 201 / 200-204 / 401 / 404 | Low |
+
+## Design decisions
+
+- **Pages perform actions, tests make assertions.** Page objects return values (`True`/`False`, text); only tests decide pass or fail.
+- **Tests create their own data.** API tests use fixtures instead of relying on shared IDs, which made a flaky CI test deterministic.
+- **Fail close to the cause.** The login flow waits for the screen transition, so a failed login is reported at login, not several steps later.
+- **CI runs the API suite only.** GitHub-hosted runners have no Android emulator; mobile tests run locally. Next step would be an emulator in CI or a cloud device farm.
+
+## How to run
+
+```bash
+pip install -r requirements.txt
+```
+
+**API tests** (no extra setup):
+
+```bash
+pytest api_tests -v
+```
+
+**Mobile tests** (requires the Appium server, the UiAutomator2 driver and an Android emulator with the My Demo App installed):
+
+```bash
+appium
+pytest mobile_tests -v --html=report.html
+```
+
+## Next steps
+
+- End-to-end purchase flow (catalog → cart → checkout)
+- Run mobile tests in CI
+- Web UI tests with Playwright
