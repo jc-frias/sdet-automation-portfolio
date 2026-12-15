@@ -31,6 +31,10 @@ It reflects my move from manual QA to SDET after 5+ years in quality engineering
 ```
 api_tests/            REST API tests (JSONPlaceholder, Restful-Booker)
 mobile_tests/         Android UI tests for the Sauce Labs My Demo App
+  ├── pages/          Page Objects (one per screen) and the shared BasePage
+  ├── tests/          Test modules
+  ├── conftest.py     Driver fixture and screenshot-on-failure hook
+  └── pytest.ini      Import path and test discovery settings
 calculator_tests/     First Appium exercise (Android Calculator)
 .github/workflows/    CI pipeline
 ```
@@ -45,6 +49,7 @@ calculator_tests/     First Appium exercise (Android Calculator)
 | Login | Valid users, locked user, required-field validation, invalid credentials |
 | Cart | Empty cart message |
 | Reviews | Star rating pop-up for each product and rating (1 to 5) |
+| **Purchase (end to end)** | Login → product → cart → shipping → payment → place order → order confirmation |
 
 ### API
 
@@ -87,11 +92,12 @@ pytest api_tests -v
 
 ```bash
 appium
-pytest mobile_tests -v --html=report.html
+cd mobile_tests
+pytest -v --html=report.html
 ```
 
 ## Next steps
 
-- End-to-end purchase flow (catalog → cart → checkout)
+- Verify product, price and total on the order review screen
 - Run mobile tests in CI
 - Web UI tests with Playwright
