@@ -1,7 +1,7 @@
 # test_login.py
 import pytest
 
-from login_page import LoginPage
+from pages.login_page import LoginPage
 
 
 def test_get_in_login_page(driver):

@@ -1,7 +1,7 @@
 # test_cart.py
 
-from catalog_page import CatalogPage
-from cart_page import CartPage
+from pages.catalog_page import CatalogPage
+from pages.cart_page import CartPage
 
 EXPECTED_EMPTY_CART_TEXT = "No Items"
 

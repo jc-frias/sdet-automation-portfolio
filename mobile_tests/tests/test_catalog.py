@@ -1,8 +1,8 @@
 # test_catalog.py
 
 import pytest
-from catalog_page import CatalogPage
-from product_details_page import ProductDetailsPage
+from pages.catalog_page import CatalogPage
+from pages.product_details_page import ProductDetailsPage
 
 
 

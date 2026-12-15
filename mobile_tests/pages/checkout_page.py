@@ -1,7 +1,7 @@
 # checkout_page.py
 from appium.webdriver.common.appiumby import AppiumBy
 from appium.webdriver.webdriver import WebDriver
-from base_page import BasePage
+from pages.base_page import BasePage
 
 ITEM_NAME_LOCATOR = (AppiumBy.ID, "com.saucelabs.mydemoapp.android:id/titleTV")
 ITEM_PRICE_LOCATOR = (AppiumBy.ID, "com.saucelabs.mydemoapp.android:id/priceTV")

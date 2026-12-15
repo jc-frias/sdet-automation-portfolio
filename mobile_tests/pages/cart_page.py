@@ -1,7 +1,7 @@
 # cart_page.py
 from appium.webdriver.common.appiumby import AppiumBy
 from appium.webdriver.webdriver import WebDriver
-from base_page import BasePage
+from pages.base_page import BasePage
 
 NO_ITEM_ELEMENT = "com.saucelabs.mydemoapp.android:id/noItemTitleTV"
 NO_ITEM_LOCATOR = (AppiumBy.ID, NO_ITEM_ELEMENT)

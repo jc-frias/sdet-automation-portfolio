@@ -1,7 +1,7 @@
 # cart_after_checkout_page.py
 from appium.webdriver.common.appiumby import AppiumBy
 from appium.webdriver.webdriver import WebDriver
-from base_page import BasePage
+from pages.base_page import BasePage
 
 
 CHECKOUT_COMPLETE_LOCATOR = (AppiumBy.ID, "com.saucelabs.mydemoapp.android:id/completeTV")

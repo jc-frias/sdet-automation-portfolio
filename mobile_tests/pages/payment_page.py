@@ -1,7 +1,7 @@
 # payment_page.py
 from appium.webdriver.common.appiumby import AppiumBy
 from appium.webdriver.webdriver import WebDriver
-from base_page import BasePage
+from pages.base_page import BasePage
 
 FULLNAME_TEXT_LOCATOR = (AppiumBy.ID, "com.saucelabs.mydemoapp.android:id/nameET")
 CARD_NUMBER_LOCATOR = (AppiumBy.ID, "com.saucelabs.mydemoapp.android:id/cardNumberET")

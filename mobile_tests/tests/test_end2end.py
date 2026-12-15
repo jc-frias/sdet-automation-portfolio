@@ -1,16 +1,14 @@
 # test_end2end.py
 
-import pytest
 
-
-from login_page import LoginPage
-from catalog_page import CatalogPage
-from product_details_page import ProductDetailsPage
-from cart_page import CartPage
-from shipping_page import ShippingPage
-from payment_page import PaymentPage
-from checkout_page import CheckoutPage
-from cart_after_checkout_page import CartAfterCheckoutPage
+from pages.login_page import LoginPage
+from pages.catalog_page import CatalogPage
+from pages.product_details_page import ProductDetailsPage
+from pages.cart_page import CartPage
+from pages.shipping_page import ShippingPage
+from pages.payment_page import PaymentPage
+from pages.checkout_page import CheckoutPage
+from pages.cart_after_checkout_page import CartAfterCheckoutPage
 
 def test_purchase_a_product(driver):
     log_in_page = LoginPage(driver)

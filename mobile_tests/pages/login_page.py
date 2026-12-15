@@ -1,6 +1,6 @@
 # login_page.py
 from appium.webdriver.common.appiumby import AppiumBy
-from base_page import BasePage
+from pages.base_page import BasePage
 from appium.webdriver.webdriver import WebDriver
 
 SIDE_MENU_RESOURCE_ID = "View menu"
