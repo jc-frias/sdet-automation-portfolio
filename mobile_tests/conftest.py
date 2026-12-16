@@ -3,7 +3,9 @@ from appium import webdriver
 from appium.options.android import UiAutomator2Options
 import pytest
 import os
+import subprocess
 
+from selenium.common import TimeoutException
 
 
 @pytest.fixture
@@ -18,6 +20,12 @@ def driver():
     })
 
     driver_instance = webdriver.Remote('http://127.0.0.1:4723', options=options)
+
+    try:
+        subprocess.run(["adb", "logcat", "-c"])
+    except Exception:
+        print("Logcat could not be cleared.")
+
     yield driver_instance  # Cede el control a la prueba
     driver_instance.quit()  # Limpieza garantizada
 
@@ -38,4 +46,14 @@ def pytest_runtest_makereport(item, call):
         report.extras = extra_items
 
         print(f"Screenshot saved in {path}")
+
+        try:
+            result = subprocess.run(["adb", "logcat", "-d"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+            log_name = f"{item.name}.log"
+            log_path = os.path.join("Screenshot_Tests", log_name)
+            with open(log_path, "w", encoding="utf-8") as file:
+                file.write(result.stdout)
+            print(f"Logs saved in {log_path}")
+        except Exception:
+            print("Logcat could not be saved.")
 

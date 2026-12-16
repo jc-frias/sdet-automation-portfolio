@@ -38,4 +38,5 @@ def test_purchase_a_product(driver):
 
     cart_after_checkout_page = CartAfterCheckoutPage(driver)
     checkout_message = cart_after_checkout_page.verify_checkout_message()
-    assert checkout_message == "Checkout Complete", f"Unexpected checkout message got:{checkout_message}, Expected: Checkout Complete"
+    expected_checkout_message = "Checkout Complete"
+    assert checkout_message == expected_checkout_message, f"Unexpected checkout message got:{checkout_message}, Expected: {expected_checkout_message}"
