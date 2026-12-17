@@ -13,7 +13,7 @@ It reflects my move from manual QA to SDET after 5+ years in quality engineering
 - **Data-driven tests** with `pytest.mark.parametrize`
 - **API tests with fixtures** that create their own test data and clean it up afterwards
 - **Known bugs documented as `xfail` (strict)**, so the suite alerts when a bug gets fixed
-- **Screenshots on failure** embedded in the HTML report
+- **Evidence on failure**: screenshot embedded in the HTML report, plus the device logcat captured only for that test
 - **CI pipeline** running the API suite on every push
 
 ## Tech stack
@@ -33,7 +33,7 @@ api_tests/            REST API tests (JSONPlaceholder, Restful-Booker)
 mobile_tests/         Android UI tests for the Sauce Labs My Demo App
   ├── pages/          Page Objects (one per screen) and the shared BasePage
   ├── tests/          Test modules
-  ├── conftest.py     Driver fixture and screenshot-on-failure hook
+  ├── conftest.py     Driver fixture and evidence-on-failure hook (screenshot + logcat)
   └── pytest.ini      Import path and test discovery settings
 calculator_tests/     First Appium exercise (Android Calculator)
 .github/workflows/    CI pipeline

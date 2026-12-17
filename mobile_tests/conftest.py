@@ -5,8 +5,6 @@ import pytest
 import os
 import subprocess
 
-from selenium.common import TimeoutException
-
 
 @pytest.fixture
 def driver():
