@@ -1,11 +1,12 @@
 # test_cart.py
+import pytest
 
 from pages.catalog_page import CatalogPage
 from pages.cart_page import CartPage
 
 EXPECTED_EMPTY_CART_TEXT = "No Items"
 
-
+@pytest.mark.smoke
 def test_empty_cart(driver):
     catalog_page = CatalogPage(driver)
     catalog_page.open_cart()

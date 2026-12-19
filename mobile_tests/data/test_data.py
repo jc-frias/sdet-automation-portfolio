@@ -24,7 +24,7 @@ SHIPPING_ADDRESS = {
     "city": "New York",
     "state": "New York",
     "zip_code": "54688",
-    "country": "Mexico",
+    "country": "United States",
 }
 
 PAYMENT_CARD = {

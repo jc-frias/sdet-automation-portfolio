@@ -11,6 +11,7 @@ def test_get_in_login_page(driver):
     assert log_in_page.is_login_page_displayed(), "Login page did not open"
 
 
+@pytest.mark.smoke
 @pytest.mark.parametrize("email, password",[
     (VALID_USER["email"], VALID_USER["password"]),
     (SECOND_VALID_USER["email"], SECOND_VALID_USER["password"])])

@@ -5,7 +5,7 @@ from pages.catalog_page import CatalogPage
 from pages.product_details_page import ProductDetailsPage
 
 
-
+@pytest.mark.smoke
 @pytest.mark.parametrize("index",[0,
                                   pytest.param(1, marks=pytest.mark.xfail(
                                       reason="App crashes when opening second item", strict=True)),
@@ -22,6 +22,7 @@ def test_catalog(driver, index):
     assert product_name == details_name, f"Product name does not match, got: {details_name}; Expected: {product_name}"
 
 
+@pytest.mark.smoke
 def test_scroll(driver):
     catalog_page = CatalogPage(driver)
     reached_bottom = catalog_page.scroll_catalog()
