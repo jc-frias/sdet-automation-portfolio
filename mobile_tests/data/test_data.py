@@ -13,17 +13,22 @@ LOCKED_USER = {
     "password": "10203040",
 }
 
+INVALID_USER = {
+    "email": "juan@example.com",
+    "password": "10203040",
+}
+
 SHIPPING_ADDRESS = {
-    "name": "Carlos Frias",
+    "name": "Pepe Jose",
     "address": "Car Street",
-    "city": "Monterrey",
-    "state": "Nuevo Leon",
+    "city": "New York",
+    "state": "New York",
     "zip_code": "54688",
     "country": "Mexico",
 }
 
 PAYMENT_CARD = {
-    "name": "Carlos Frias",
+    "name": "Pepe Jose",
     "card_number": "4444555566661111",
     "exp_date": "1235",
     "security_code": "123",
